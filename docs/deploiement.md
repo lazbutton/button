@@ -238,6 +238,12 @@ Caddy lit le `Caddyfile` à son démarrage. Un `Caddyfile` changé, à la main o
 docker compose up -d --force-recreate caddy
 ```
 
+D'autres sites de la même machine peuvent passer par ce Caddy, qui occupe ses ports 80 et 443 : un fichier `<nom>.caddy` par site, dans `deploy/sites/`, ou dans le dossier que donne `CADDY_SITES`. Chacun est un bloc de site de Caddyfile, avec son domaine, qui a son propre certificat : `app.example { reverse_proxy app:8000 }`. Le service visé rejoint le réseau de la station, `button_default`, et Caddy le joint par son nom. Ces fichiers sont propres à la machine : ils n'entrent jamais dans le dépôt. Un site ajouté ou changé compte une fois Caddy rechargé, sans couper l'écoute :
+
+```bash
+docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+```
+
 Pour un essai sans Let's Encrypt, sur une machine sans domaine public ou en CI, poser `CADDY_TLS=internal`. Caddy signe alors lui-même son certificat. Les navigateurs le refusent ; `curl` l'accepte avec `--cacert data/caddy/pki/authorities/local/root.crt`.
 
 La console voit l'adresse de chaque client, pour limiter les essais de connexion : nginx croit celle que Caddy lui transmet, car Caddy est dans un réseau privé, celui de Docker. C'est le réglage par défaut de `TRUSTED_PROXIES` : voir [l'API](api.md#session).
