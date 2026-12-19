@@ -63,3 +63,9 @@
 		reverse_proxy console:80
 	}
 }
+
+# D'autres sites de la même machine, derrière ce Caddy : un fichier
+# <nom>.caddy par site, dans CADDY_SITES (deploy/sites par défaut). Ils sont
+# propres à la machine et n'entrent jamais dans ce dépôt. Aucun : rien de plus
+# n'est servi. Voir docs/deploiement.md, « HTTPS ».
+import /etc/caddy/sites/*.caddy

@@ -398,6 +398,8 @@ services:
       # l'autre, sinon Caddy redemande un certificat à chaque démarrage, et
       # Let's Encrypt en limite le nombre.
       - ${CADDY_DATA:-./data/caddy}:/data/caddy
+      # Les autres sites de la machine, un fichier <nom>.caddy chacun.
+      - ${CADDY_SITES:-./sites}:/etc/caddy/sites:ro
     ports:
       - "80:80"
       - "443:443"
